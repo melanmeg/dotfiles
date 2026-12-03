@@ -31,3 +31,8 @@ for file in $files; do
   # shellcheck disable=SC1090
   [ -f "$file" ] && source "$file"
 done
+
+set -a
+# shellcheck disable=SC1091
+[ -f "${HOME}/.env" ] && . "${HOME}/.env"
+set +a

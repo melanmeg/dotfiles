@@ -88,4 +88,5 @@
 !/.env.sample
 !/.vimrc
 !/.tool-versions
-!/docker-test
+!/.tests
+!/.dockerignore

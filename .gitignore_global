@@ -1,13 +1,102 @@
-*~
-.vscode
-.DS_Store
-.env
-.venv
-.terraform
-.mise.local.toml
+# ===== os =====
+.idea/
+!.vscode/
+**/*~
+**/.DS_Store
+**/Thumbs.db
+**/*.swp
+**/*.swo
+**/*.log
+**/.mise.local.toml
 
-# For build
-node_modules
-volumes
-target
-*.jar
+# ===== secrets =====
+certs/
+cert/
+secrets/
+secret/
+**/*.key
+**/*.keys
+**/*.crt
+**/*.pem
+**/*.p12
+**/*.jks
+**/*.pfx
+**/*.asc
+**/*.gpg
+
+# ===== env =====
+**/.env
+**/.envrc
+**/*.secret
+
+# ===== artifacts =====
+**/*.jar
+**/*.exe
+**/*.tar
+**/*.tar.gz
+**/*.zip
+**/*.rar
+**/*.7z
+
+# ===== git =====
+**/.git
+!**/.gitignore
+
+# ===== python =====
+__pycache__/
+venv/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.pytype/
+htmlcov/
+.eggs/
+**/*.egg-info
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/*.pytest_cache
+
+# ===== rust =====
+target/
+**/*.rs.bk
+!**/Cargo.lock
+
+# ===== go =====
+bin/
+dist/
+out/
+**/*.dll
+**/*.so
+**/*.dylib
+
+# ===== nodejs =====
+node_modules/
+dist/
+build/
+.cache/
+.build/
+.svelte-kit/
+**/.npmrc
+!**/package.json
+!**/pnpm-lock.yaml
+
+# ===== docker =====
+docker-data/
+volumes/
+
+# ===== kubernetes =====
+**/*.kubeconfig
+**/kubeconfig
+**/secrets*.yaml
+
+# ===== terraform =====
+.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/crash.log
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json

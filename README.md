@@ -6,19 +6,20 @@
 
 ```bash
 git clone https://github.com/melanmeg/dotfiles.git
-./dotfiles/.bin/dotfiles --backup --gitconfig-shared
 ```
 
 ```bash
 git config --global user.email "you@example.com"
 git config --global user.name "Your Name"
 git config --global credential.helper store
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
 ```
 
-- Install: https://github.com/melanmeg/dotsrepl
-
 ```bash
-$ dotsrepl -h
+$ wget -O ./.bin/dotsrepl https://github.com/melanmeg/dotsrepl/releases/download/v1.0/dotsrepl-1.0-x86_64-unknown-linux-musl
+$ chmod +x ./.bin/dotsrepl
+$ ./.bin/dotsrepl -h
 Rust CLI for Dotfiles.
 
 Usage: dotsrepl [OPTIONS] --path <PATH>

@@ -20,15 +20,40 @@
   "editor.renderWhitespace": "boundary",
   "editor.stickyTabStops": true,
   "editor.tabSize": 2,
-  "extensions.autoUpdate": true,
   "extensions.ignoreRecommendations": true,
-  "telemetry.telemetryLevel": "off",
   "window.zoomLevel": -0.7,
   "workbench.colorTheme": "Monokai",
+  // "workbench.colorTheme": "Rouge",
   "workbench.editor.languageDetection": false,
   "workbench.editor.tabActionLocation": "left",
   "workbench.iconTheme": "material-icon-theme",
   "workbench.startupEditor": "none",
+
+  // ================================
+  // Sound Settings
+  // ================================
+  // ※これらだけで完全にビープ音消せないため、Windowsのシステム音をオフにすべし
+  // ※[コントロールパネル]->[ハードウェアとサウンド]->[サウンド]->[サウンド]タブの「サウンド設定」を`サウンドなし`にする
+  "terminal.integrated.enableVisualBell": false,
+  "accessibility.signals.chatRequestSent": {"sound": "off"},
+  "accessibility.signals.clear": {"sound": "off"},
+  "accessibility.signals.lineHasFoldedArea": {"sound": "off"},
+  "accessibility.signals.lineHasInlineSuggestion": {"sound": "off"},
+  "accessibility.signals.noInlayHints": {"sound": "off"},
+  "accessibility.signals.notebookCellCompleted": {"sound": "off"},
+  "accessibility.signals.onDebugBreak": {"sound": "off"},
+  "accessibility.signals.notebookCellFailed": {"sound": "off"},
+  "accessibility.signals.taskCompleted": {"sound": "off"},
+  "accessibility.signals.terminalQuickFix": {"sound": "off"},
+  "accessibility.signals.terminalCommandFailed": {"sound": "off"},
+  "accessibility.signals.terminalBell": {"sound": "off"},
+  "accessibility.signals.taskFailed": {"sound": "off"},
+  "accessibility.signals.lineHasWarning": {"sound": "off"},
+  "accessibility.signals.lineHasError": {"sound": "off"},
+  "accessibility.signals.lineHasBreakpoint": {"sound": "off"},
+  "accessibility.signals.diffLineModified": {"sound": "off"},
+  "accessibility.signals.diffLineInserted": {"sound": "off"},
+  "accessibility.signals.diffLineDeleted": {"sound": "off"},
 
   // ================================
   // Font Settings
@@ -40,11 +65,11 @@
   // Background Settings
   // ================================
   "background.fullscreen": {
-    "images": ["file:///C:/myroot/img/hoge13.jpg"], // urls of your images
-    "opacity": 0.91, // 0.85 ~ 0.95 recommended
-    "size": "cover", // also css, `cover` to self-adaption (recommended)，or `contain`、`200px 200px`
-    "position": "center", // alias to `background-position`, default `center`
-    "interval": 0 // seconds of interval for carousel, default `0` to disabled.
+    "images": ["file:///C:/myroot/img/hoge13.jpg"],
+    "opacity": 0.1,
+    "size": "cover",
+    "position": "center",
+    "interval": 0
   },
 
   // ================================
@@ -67,16 +92,23 @@
   // Extension Settings
   // ================================
   "files.trimTrailingWhitespace": true,
+  // Git
   "git.autofetch": true,
   "git.confirmSync": false,
-  "remote.SSH.enableRemoteCommand": true,
+  "git.enableSmartCommit": true,
+
   "remote.autoForwardPorts": false, // 自動ポートフォワーディングを無効
+
   "prettier.tabWidth": 2,
-  "remote-explorer.foldersSortOrder": "alphabetical",
+  "prettier.printWidth": 120,
+
   "search.quickOpen.includeHistory": false,
+
   "shellcheck.customArgs": ["-x"],
   "shellcheck.enable": true,
   "shellcheck.enableQuickFix": true,
+
+  "shellformat.path": "/usr/bin/shfmt",
   "shellformat.effectLanguages": [
     "azcli",
     "bats",
@@ -89,40 +121,45 @@
     "properties",
     "spring-boot-properties"
   ],
-  "shellformat.path": "/usr/bin/shfmt",
+
   "terminal.integrated.defaultProfile.linux": "bash",
   "terminal.integrated.defaultProfile.windows": "Git Bash",
+  // Roo-cline
+  "roo-cline.deniedCommands": [],
+  "roo-cline.allowedCommands": [
+    "git log",
+    "git diff",
+    "git show"
+  ],
 
-  // ================================
-  // Python Settings
-  // ================================
-  "autopep8.args": ["--indent-size=2"],
-  "black-formatter.args": ["--line-length=100"],
-  "flake8.args": ["--max-line-length=100"],
-  "isort.args": ["--profile", "black"],
-  "python.analysis.diagnosticSeverityOverrides": {
-    "reportMissingImports": "none"
-  },
+
+
 
   // ================================
   // Ansible Settings
   // ================================
+  "[ansible-jinja]": {
+    "editor.formatOnSave": true,
+  },
+  "[ansible]": {
+    "editor.formatOnSave": true,
+  },
   "ansible.validation.lint.enabled": false,
 
   // ================================
   // Github Copilot Settings
   // ================================
+  "chat.agent.enabled": false,
   "github.copilot.chat.localeOverride": "ja",
+  "github.copilot.nextEditSuggestions.enabled": false,
 
   // ================================
   // Language Associations
   // ================================
   "files.associations": {
-    // .conf
     "default.conf": "nginx",
     "nginx.conf": "nginx",
     "nftables.conf": "nft",
-    // .yml, .yaml
     "docker-compose.yaml": "dockercompose",
     "compose.yaml": "dockercompose",
     "docker-compose.yml": "dockercompose",
@@ -132,15 +169,21 @@
     "**/tasks/*.yml": "ansible",
     "*.yaml": "yaml",
     "*.yml": "yaml",
-    // .j2
     "*.j2": "ansible-jinja",
-    // .cfg
     "*.cfg": "haproxy"
   },
 
   // ================================
   // Launguage Settings
   // ================================
+  // Go
+  "[go]": {
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+  },
+  "go.toolsManagement.autoUpdate": true,
+
+  // Python
   "[python]": {
     // "editor.defaultFormatter": "ms-python.autopep8",
     "editor.defaultFormatter": "ms-python.black-formatter",
@@ -149,18 +192,41 @@
       "source.organizeImports": "explicit"
     }
   },
-  "[go]": {
-    "editor.tabSize": 2,
-    "editor.formatOnSave": true,
+  "autopep8.args": ["--indent-size=2"],
+  "black-formatter.args": ["--line-length=120"],
+  "flake8.args": ["--max-line-length=9999", "--ignore=E203,W503"],
+  "isort.args": ["--profile", "black"],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none"
   },
-  "[rust]": {
-    "editor.defaultFormatter": "rust-lang.rust-analyzer",
-    "editor.formatOnSave": true
-  },
+
+  // TypeScript
   "[typescript]": {
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
   },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "eslint.useFlatConfig": true,
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+
+  // Rust
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.formatOnSave": true
+  },
+  "rust-analyzer.rustfmt.extraArgs": [
+    "--config",
+    "max_width=120"
+  ],
+
+  // Svelte Settings
+  "[svelte]": {
+    "editor.defaultFormatter": "svelte.svelte-vscode",
+    "editor.formatOnSave": true
+  },
+  "svelte.enable-ts-plugin": true,
+
   "[javascript]": {
     "editor.tabSize": 2,
     "editor.formatOnSave": true,
@@ -174,7 +240,6 @@
   },
   "[json]": {
     "editor.defaultFormatter": "vscode.json-language-features",
-    "edtor.formatOnSave": false
   },
   "[ignore]": {
     "editor.defaultFormatter": "foxundermoon.shell-format"
@@ -188,7 +253,7 @@
     "editor.formatOnSave": true,
   },
   "[dockerfile]": {
-    "editor.defaultFormatter": "ms-azuretools.vscode-docker",
+    "editor.defaultFormatter": "foxundermoon.shell-format",
     "editor.formatOnSave": true,
   },
   "[dotenv]": {
@@ -200,12 +265,6 @@
     "editor.formatOnSave": true,
   },
   "[ssh_config]": {
-    "editor.formatOnSave": true,
-  },
-  "[ansible-jinja]": {
-    "editor.formatOnSave": true,
-  },
-  "[ansible]": {
     "editor.formatOnSave": true,
   },
   "[nft]": {

@@ -1,0 +1,56 @@
+# Git関連
+.git
+.gitignore
+
+# Docker関連
+Dockerfile
+compose.yaml
+docker-compose.yaml
+.dockerignore
+
+# OS系
+.DS_Store
+Thumbs.db
+
+# 環境ファイル（漏れるとヤバい系💀）
+.env
+*.secret
+
+# Node.js / Svelte / pnpm
+node_modules
+npm-debug.log
+dist
+.build
+.svelte-kit
+# lockファイルは除外しない
+!package.json
+!pnpm-lock.yaml
+
+# Rust / Cargo
+target
+**/*.rs.bk
+# lockファイルは除外しない
+!Cargo.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache
+.venv
+env/
+venv/
+.mypy_cache/
+.pytest_cache/
+.pytype/
+.coverage
+htmlcov/
+*.egg-info
+.eggs/
+
+# テスト・ドキュメント系
+tests
+coverage
+*.md
+.log
