@@ -84,9 +84,7 @@ yq             = 'latest'
 [settings]
 legacy_version_file = true
 legacy_version_file_disable_tools = ['terraform']  # parse-legacy-fileがrequired_versionパラメータのパースができなくてエラーとなるため回避
-always_keep_download = false
 always_keep_install = false
-plugin_autoupdate_last_check_duration = '0'
 verbose = false
 asdf_compat = false
 http_timeout = '30'
@@ -96,3 +94,4 @@ not_found_auto_install = true
 env_file = '.env.mise'
 experimental = true
 status = { missing_tools = "if_other_versions_installed", show_env = false, show_tools = false }
+download_cache = true
