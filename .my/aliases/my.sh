@@ -30,3 +30,26 @@ alias deltrap="trap '' DEBUG"
 
 # global ip
 alias curlgip='curl inet-ip.info'
+
+# new git tag
+gittagnew() {
+  git add -A
+  git commit -m "Update for new tag"
+  git push
+  echo "コミットとプッシュしたで！"
+
+  latest_tag=$(git tag | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+  version=${latest_tag#v}
+
+  major=$(echo "$version" | cut -d. -f1)
+  minor=$(echo "$version" | cut -d. -f2)
+  patch=$(echo "$version" | cut -d. -f3)
+
+  new_patch=$((patch + 1))
+  new_tag="v${major}.${minor}.${new_patch}"
+
+  git tag "$new_tag"
+  git push origin "$new_tag"
+
+  echo "🎉 新しいタグ作ってPushしたで！ => $new_tag"
+}
